@@ -21,7 +21,15 @@ export class SeriesCard {
     }
 
     deleteSerie(serie: Iseries) {
-        this.seriesService.deleteByTitle(serie.title);
+        this.seriesService.deleteSerie(serie).subscribe({
+                next: (respuesta) => {
+                console.log('Serie eliminada correctamente: ' + respuesta._id);
+                alert("Serie eliminada correctamente: " + respuesta._id)
+                },
+                error: (err) => {
+                    console.log(err.message);
+                }
+            });
         this.router.navigate(['series']);
     }
 }

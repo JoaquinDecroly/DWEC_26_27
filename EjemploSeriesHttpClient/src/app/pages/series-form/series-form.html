@@ -1,5 +1,5 @@
 <section class="container">
-    @if(isNew){
+    @if(isNew()){
     <h1>Insertar nueva serie</h1>
     }
     @else{
@@ -46,7 +46,7 @@
         </div>
 
         <div class="d-flex ms-auto gap-2">
-            <input type="submit" value="Guardar" class="btn btn-success mt-5" [disabled]="!serieForm.valid && isNew">
+            <input type="submit" value="Guardar" class="btn btn-success mt-5" [disabled]="!serieForm.valid && isNew()">
             <button class="btn btn-warning mt-5" [routerLink]="['/series']">Volver</button>
         </div>
     </form>

@@ -6,8 +6,6 @@ import { firstValueFrom, lastValueFrom, Observable } from 'rxjs';
 @Service()
 export class SeriesService {
 
-    //private arrSeries = signal<Iseries[]>([]);
-
     private httpClient = inject(HttpClient);
     private baseUrl: string = 'https://peticiones.online/api/series';
 
@@ -26,25 +24,30 @@ export class SeriesService {
     getSerieById(_id: string) : Observable<Iseries> {
         return this.httpClient.get<Iseries>(this.baseUrl + '/' + _id); //`${this.baseUrl}/${_id}`
     }
+
+
     getSerieByIdPromise(_id: string) : Promise<Iseries>{
         return lastValueFrom(this.httpClient.get<Iseries>(this.baseUrl + '/' + _id));
     }
 
-
     //metodos para insertar
-    insertSerie(serie: Iseries) : void {
+    insertSerie(serie: Iseries) : Observable<Iseries> {
+        return this.httpClient.post<Iseries>(this.baseUrl, serie);
 
+    }
+
+    //Para hacer que no se mande el campo _id en el JSON, el backend se encarga de el
+    insertSerieN(s: Omit<Iseries, '_id'>) {
+        return this.httpClient.post<Iseries>(this.baseUrl, s);
     }
 
     //metodo para actualizar
-    updateSerie(serie: Iseries) : void {
-
-
+    updateSerie(serie: Iseries) {
+        return this.httpClient.put<Iseries>(this.baseUrl + '/' + serie._id, serie);
     }
 
-    deleteSerie(serie: Iseries) : void {
-
-
+    deleteSerie(serie: Iseries) {
+       return this.httpClient.delete<Iseries>(this.baseUrl + '/' + serie._id,);
     }
 
     deleteByTitle(serie: string) {
